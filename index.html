@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=
+    , initial-scale=1.0"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>Our First Valentine's Day</title>
+  </head>
+  <body>
+    <h1>💖 Our First Valentine's Day 💖</h1>
+    <div class="game-box">
+      <h2>Level 1: A Simple Question</h2>
+      <p>How much do you love me?</p>
+      <button onclick="nextMessage('A little? Really? Try again 😏')">
+        A little
+      </button>
+      <button onclick="nextMessage('Hmm… acceptable, but not enough 😌')">
+        A lot
+      </button>
+      <button onclick="nextMessage('Correct answer 😍 You win this level!')">
+        More than anything
+      </button>
+      <div id="message"></div>
+    </div>
+    <div class="game-box">
+      <h2>Level 2: Choose Our Date</h2>
+      <p>Pick the perfect Valentine's date for us:</p>
+      <button onclick="nextMessage('A cozy night in… cuddles guaranteed 💕')">
+        Movie night
+      </button>
+      <button
+        onclick="nextMessage('Romantic dinner… I’ll dress up for you 😘')"
+      >
+        Dinner date
+      </button>
+      <button
+        onclick="nextMessage('Adventure time! As long as we’re together ❤️')"
+      >
+        Surprise me
+      </button>
+    </div>
+    <div class="game-box">
+      <h2>Level 3: Final Challenge</h2>
+      <p>Click the heart as many times as you can to show your love!</p>
+      <button onclick="spawnHeart()">❤️ Click Me ❤️</button>
+    </div>
+    <!-- PHOTO GALLERY -->
+    <div class="box">
+      <h2>Mila & Mathias — Our Memories</h2>
+      <p>Replace these photos with your real ones!</p>
+      <div class="gallery">
+        <img src="date1.jpg" height="500" />
+        <img src="date2.jpg" height="500" />
+        <img src="date3.jpg" height="500" />
+        <img src="date4.jpg" height="500" />
+      </div>
+    </div>
+
+    <!-- SECRET MESSAGE -->
+    <div class="box">
+      <h2>Final Level — Password to Mila’s Heart</h2>
+      <p>Enter the secret password to unlock Mila’s message.</p>
+      <input
+        id="password"
+        type="password"
+        placeholder="Enter password"
+        style="padding: 10px; border-radius: 10px; border: none"
+      />
+      <button onclick="unlock()">Unlock</button>
+      <div id="secretBox">
+        Mathias, This is our very first Valentine’s Day together, and I wanted
+        something made only for you. You make my world softer, brighter, and
+        happier.I love the way you exist — simply you. Thank you for being mine.
+        Forever yours, Mila 💘
+      </div>
+    </div>
+
+    <script>
+      function nextMessage(text) {
+        document.getElementById("message").innerHTML = text;
+      }
+      function spawnHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = "600px";
+        document.body.appendChild(heart);
+        setTimeout(() => {
+          heart.remove();
+        }, 4000);
+      }
+      function unlock() {
+        const pass = document.getElementById("password").value;
+        if (pass === "mylittlebear") {
+          document.getElementById("secretBox").style.display = "block";
+        } else {
+          alert("Wrong password! Hint: our cute nickname 😉");
+        }
+      }
+    </script>
+  </body>
+</html>
